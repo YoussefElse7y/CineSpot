@@ -20,6 +20,7 @@ class LandingPage extends StatelessWidget {
           orElse: () {
           },
         );
+
       },
       child: Scaffold(
         backgroundColor: ThemeConstants.backgroundDark,
@@ -27,8 +28,12 @@ class LandingPage extends StatelessWidget {
           width: MediaQuery.of(context).size.width,
           height: MediaQuery.of(context).size.height,
           child: Image.asset('assets/images/grid_image.png', fit: BoxFit.cover),
+
+
+
         ),
       ),
+
     );
   }
 }

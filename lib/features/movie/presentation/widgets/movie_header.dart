@@ -2,12 +2,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cine_spot/core/network/tmdb_image_helper.dart';
 import 'package:cine_spot/features/movie/domain/entities/movie_details_entity.dart';
 import 'package:cine_spot/features/movie/presentation/screens/watch_providers_screen.dart';
+import 'package:cine_spot/features/player/screens/vidapi_player_screen.dart';
 import 'package:cine_spot/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:cine_spot/l10n/app_localizations.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
+
 
 class MovieHeader extends StatelessWidget {
   final MovieDetailsEntity movie;
@@ -128,11 +130,13 @@ class MovieHeader extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.white.withOpacity(0.3)),
+                      border:
+                          Border.all(color: Colors.white.withOpacity(0.3)),
                     ),
                     child: Text(
                       genre.name,
-                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   );
                 }).toList(),
@@ -142,18 +146,18 @@ class MovieHeader extends StatelessWidget {
               // Action Buttons
               Row(
                 children: [
-                  // Play Button
+                  // ✅ Play Button — now opens VidApiPlayerScreen
                   Expanded(
                     flex: 2,
-                    child: // In the Play Button onPressed callback:
-                    ElevatedButton.icon(
+                    child: ElevatedButton.icon(
                       onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => WatchProvidersScreen(
-                              movieId: movie.id,
-                              movieTitle: movie.title,
+                            builder: (_) => VidApiPlayerScreen.movie(
+                              tmdbId: movie.id,
+                              title: movie.title,
+                              
                             ),
                           ),
                         );
@@ -176,8 +180,9 @@ class MovieHeader extends StatelessWidget {
                   BlocBuilder<ProfileBloc, ProfileState>(
                     builder: (context, state) {
                       final isInWishlist = state.maybeWhen(
-                        loaded: (profile) => (profile.wishlistMoviesIds ?? [])
-                            .contains(movie.id),
+                        loaded: (profile) =>
+                            (profile.wishlistMoviesIds ?? [])
+                                .contains(movie.id),
                         orElse: () => false,
                       );
 
@@ -208,8 +213,9 @@ class MovieHeader extends StatelessWidget {
                   BlocBuilder<ProfileBloc, ProfileState>(
                     builder: (context, state) {
                       final isFavorite = state.maybeWhen(
-                        loaded: (profile) => (profile.favoriteMoviesIds ?? [])
-                            .contains(movie.id),
+                        loaded: (profile) =>
+                            (profile.favoriteMoviesIds ?? [])
+                                .contains(movie.id),
                         orElse: () => false,
                       );
 
@@ -236,8 +242,21 @@ class MovieHeader extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
 
-                  // Download Button
-                  _ActionButton(icon: Icons.download, onTap: () {}),
+                  // Where to watch
+                  _ActionButton(
+                    icon: Icons.tv,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => WatchProvidersScreen(
+                            movieId: movie.id,
+                            movieTitle: movie.title,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
             ],

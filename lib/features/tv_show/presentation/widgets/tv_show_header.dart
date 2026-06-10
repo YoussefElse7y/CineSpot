@@ -1,7 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cine_spot/core/network/tmdb_image_helper.dart';
+import 'package:cine_spot/features/player/widgets/episode_selector_sheet.dart';
 import 'package:cine_spot/features/tv_show/domain/entities/tv_show_details_entity.dart';
 import 'package:cine_spot/features/profile/presentation/bloc/profile_bloc.dart';
+
 import 'package:cine_spot/l10n/app_localizations.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +19,11 @@ class TvShowHeader extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final userId = FirebaseAuth.instance.currentUser?.uid ?? '';
     final l10n = AppLocalizations.of(context)!;
-
+    Map<int,int> episodeCounts = {};
+    for (var season in tvShow.seasons) {
+      episodeCounts[season.seasonNumber] = season.episodeCount;
+    }
+    final episodeCountsMap = episodeCounts;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -129,11 +135,25 @@ class TvShowHeader extends StatelessWidget {
               // Action Buttons
               Row(
                 children: [
-                  // Play Button
+                  // ✅ Play Button — opens episode selector
                   Expanded(
                     flex: 2,
                     child: ElevatedButton.icon(
-                      onPressed: () {},
+                      onPressed: () {
+                        // If only 1 season and likely 1+ episodes, go straight
+                        // to episode selector; sheet handles S/E picking
+                        showEpisodeSelector(
+                          context: context,
+                          tmdbId: tvShow.id,
+                          showTitle: tvShow.name,
+                          numberOfSeasons: tvShow.numberOfSeasons > 0
+                              ? tvShow.numberOfSeasons
+                              : 1,
+                              seasonEpisodes: episodeCountsMap
+
+                              
+                        );
+                      },
                       icon: const Icon(Icons.play_arrow),
                       label: Text(l10n.play),
                       style: ElevatedButton.styleFrom(
