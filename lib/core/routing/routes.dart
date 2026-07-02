@@ -15,4 +15,7 @@ static const String languageScreen = '/languageScreen';
   static const String seasonDetailsScreen = '/seasonDetailsScreen';
   static const String episodeDetailsScreen = '/episodeDetailsScreen';
 
+  // Person / Character route
+  static const String personDetailsScreen = '/personDetailsScreen';
+
 }

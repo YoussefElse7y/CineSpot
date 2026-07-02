@@ -11,6 +11,9 @@ class ApiConstants {
   static const String tvShowsSearch = "search/tv";
   static const String personSearch = "search/person";
   static const String companySearch = "search/company";
+  static const String personDetails = "person"; // + /{person_id}
+  static const String personCombinedCredits =
+      "combined_credits"; // person/{person_id}/combined_credits
   
   
 

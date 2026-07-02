@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cine_spot/core/network/tmdb_image_helper.dart';
+import 'package:cine_spot/core/routing/routes.dart';
 import 'package:cine_spot/features/movie/presentation/bloc/movie_bloc.dart';
 import 'package:cine_spot/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -66,6 +67,7 @@ class CastSection extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.only(right: 12),
                       child: _CastCard(
+                        personId: cast.id,
                         name: cast.name,
                         character: cast.character,
                         profilePath: cast.profilePath,
@@ -86,12 +88,14 @@ class CastSection extends StatelessWidget {
 }
 
 class _CastCard extends StatelessWidget {
+  final int personId;
   final String name;
   final String character;
   final String? profilePath;
   final bool isDark;
 
   const _CastCard({
+    required this.personId,
     required this.name,
     required this.character,
     required this.profilePath,
@@ -100,7 +104,15 @@ class _CastCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushNamed(
+          context,
+          Routes.personDetailsScreen,
+          arguments: personId,
+        );
+      },
+      child: Container(
       width: 100,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
@@ -185,6 +197,7 @@ class _CastCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

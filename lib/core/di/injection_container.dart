@@ -25,6 +25,14 @@ import 'package:cine_spot/features/home/domain/usecases/get_trending_tv_shows.da
 import 'package:cine_spot/features/home/presentation/bloc/home_bloc.dart';
 import 'package:cine_spot/features/movie/domain/usecases/get_watch_providers_usecase.dart';
 import 'package:cine_spot/features/movie/presentation/bloc/movie_bloc.dart';
+
+// Person (character) imports
+import 'package:cine_spot/features/person/data/datasources/person_remote_datasource.dart';
+import 'package:cine_spot/features/person/data/repository/person_repository_impl.dart';
+import 'package:cine_spot/features/person/domain/repository/person_repository.dart';
+import 'package:cine_spot/features/person/domain/usecases/get_person_details_usecase.dart';
+import 'package:cine_spot/features/person/domain/usecases/get_person_known_for_usecase.dart';
+import 'package:cine_spot/features/person/presentation/bloc/person_bloc.dart';
 import 'package:cine_spot/features/profile/data/datasources/cloudinary_service.dart';
 import 'package:cine_spot/features/profile/data/datasources/profile_remote_datasource.dart';
 import 'package:cine_spot/features/profile/data/repositories/profile_repository_impl.dart';
@@ -182,6 +190,14 @@ sl.registerFactory(
   ),
 );
 
+  // Person (Character) BLoC
+  sl.registerFactory(
+    () => PersonBloc(
+      getPersonDetailsUseCase: sl(),
+      getPersonKnownForUseCase: sl(),
+    ),
+  );
+
   // ========== Use Cases ==========
   // Theme
   sl.registerLazySingleton(() => GetThemeMode(sl()));
@@ -265,6 +281,10 @@ sl.registerLazySingleton(() => GetEpisodeVideosUseCase(sl()));
 
 
 
+  // Person (Character) Use Cases
+  sl.registerLazySingleton(() => GetPersonDetailsUseCase(sl()));
+  sl.registerLazySingleton(() => GetPersonKnownForUseCase(sl()));
+
   // ========== Repositories ==========
   // Theme
   sl.registerLazySingleton<ThemeRepository>(
@@ -300,6 +320,11 @@ sl.registerLazySingleton(() => GetEpisodeVideosUseCase(sl()));
 sl.registerLazySingleton<TvShowRepository>(
   () => TvShowRepositoryImpl(sl()),
 );
+
+  // Person (Character) Repository
+  sl.registerLazySingleton<PersonRepository>(
+    () => PersonRepositoryImpl(sl()),
+  );
 
   // ========== Data Sources ==========
   // Theme
@@ -339,6 +364,11 @@ sl.registerLazySingleton<TvShowRepository>(
 // Add TV Show Services after Movie Services
 sl.registerLazySingleton<TvShowServices>(() => TvShowServices(sl()));
 
+
+  // Person (Character) Data Source
+  sl.registerLazySingleton<PersonRemoteDataSource>(
+    () => PersonRemoteDataSourceImpl(sl()),
+  );
 
   // ========== External ==========
   final sharedPreferences = await SharedPreferences.getInstance();

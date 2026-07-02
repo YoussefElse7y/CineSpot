@@ -8,6 +8,7 @@ import 'package:cine_spot/features/home/presentation/screens/details_screen.dart
 import 'package:cine_spot/features/landing_page.dart';
 import 'package:cine_spot/features/movie/presentation/screens/movie_details_screen.dart';
 import 'package:cine_spot/features/on_boarding_screen.dart';
+import 'package:cine_spot/features/person/presentation/screens/person_details_screen.dart';
 import 'package:cine_spot/features/profile/presentation/screens/edit_profile_screen.dart';
 import 'package:cine_spot/features/profile/presentation/screens/fill_profile_screen.dart';
 import 'package:cine_spot/features/profile/presentation/screens/language_selection_screen.dart';
@@ -52,6 +53,13 @@ class AppRouter {
         final tvShowId = settings.arguments as int;
         return MaterialPageRoute(
           builder: (_) => TvShowDetailsScreen(tvShowId:  tvShowId),
+        );
+
+      // Person / Character details route
+      case Routes.personDetailsScreen:
+        final personId = settings.arguments as int;
+        return MaterialPageRoute(
+          builder: (_) => PersonDetailsScreen(personId: personId),
         );
 
       default:
