@@ -21,6 +21,7 @@ class FilterBottomSheet extends StatelessWidget {
 
   const FilterBottomSheet({
     super.key,
+    
     required this.tempCategory,
     this.tempYear,
     this.tempGenreId,
@@ -106,8 +107,10 @@ class FilterBottomSheet extends StatelessWidget {
               ),
             ),
           ),
+
           const Divider(),
           Expanded(
+            
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
